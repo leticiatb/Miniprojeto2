@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Maria Letícia Tavares Batista",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-tm1637-7segment",
+      "id": "sevseg1",
+      "top": 249.56,
+      "left": -40.97,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -89.8,
+      "left": 124.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 217.2,
+      "left": 195.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 253.55,
+      "left": 230.4,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "sevseg1:VCC", "uno:5V", "red", [ "h9.6" ] ],
+    [ "sevseg1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "sevseg1:CLK", "uno:9", "green", [ "h9.6", "v-48", "h-172.8", "v-240", "h192" ] ],
+    [ "sevseg1:DIO", "uno:8", "green", [ "h19.2", "v-67.2", "h-163.2", "v-249.6", "h-9.6" ] ],
+    [ "btn1:2.l", "uno:GND.1", "green", [ "h-9.6", "v77" ] ],
+    [ "uno:2", "btn1:1.r", "green", [ "v0" ] ],
+    [ "r1:1", "led1:A", "green", [ "v0" ] ],
+    [ "r1:2", "uno:A1", "green", [ "v-48", "h-68.4" ] ],
+    [ "uno:GND.3", "led1:C", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
